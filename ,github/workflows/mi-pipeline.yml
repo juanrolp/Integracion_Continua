@@ -1,0 +1,25 @@
+name: Validacion Automatizada Escolar
+
+# El robot se activará cada vez que hagamos un 'push' a la rama principal (main)
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  proceso-de-compilacion:
+    runs-on: ubuntu-latest # El servidor virtual usará Linux Ubuntu
+
+    steps:
+    # Paso 1: Clonar el repositorio del alumno en el servidor virtual
+    - name: Copiando el codigo al servidor
+      uses: actions/checkout@v4
+
+    # Paso 2: Preparar el entorno de ejecución (ejemplo con .NET de C#)
+    - name: Instalar entorno .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    # Paso 3: Intentar compilar el proyecto para verificar que no tenga errores
+    - name: Compilar Proyecto Escolar
+      run: dotnet build MiProyecto.csproj
